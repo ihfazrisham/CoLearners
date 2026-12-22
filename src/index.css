@@ -9,3 +9,70 @@ body{
   color: white;
   font-family: Arial, Helvetica, sans-serif;
 }
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  background-color: #1c1c1c;
+  border-bottom: 1px solid #404040;
+}
+
+.nav_logo h2 {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  cursor: pointer;
+}
+
+.nav_links {
+    display: flex;
+    gap: 35px;
+}
+
+.nav_links a {
+    color: #d4d4d4;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.nav_links a:hover {
+    color: #026cc9;
+}
+
+.nav_buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.nav_buttons button {
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.login {
+    background-color: transparent;
+    color: white;
+    border: 1px solid #666666;
+}
+
+.login:hover {
+    background-color: #383838;
+}
+
+.getstarted {
+    background-color: #0164bb;
+    color: white;
+    border: 1px solid #0164bb;
+}
+
+.getstarted:hover {
+    background-color: #006dcc;
+}
