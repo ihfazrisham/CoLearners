@@ -1,8 +1,13 @@
+{/* imports the squarecode icon from lucide for website logo */}
+import {SquareCode} from "lucide-react"
+
 function Navbar(){
     return (
         <nav className = "navbar">
             {/* page title*/}
             <div className="nav_logo">
+                {/* initialises the squarecode icon attributes */}
+                <SquareCode size={36} color="#0088ff" strokeWidth={3} />
                 <h2>colearners</h2>
             </div>
             {/* links in nav bar*/}
