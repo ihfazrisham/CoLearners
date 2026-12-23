@@ -4,6 +4,10 @@
   box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body{
   background-color: #272727;
   color: white;
@@ -281,4 +285,78 @@ body{
     .intro_buttons {
         flex-direction: column;
     }
+}
+
+.class_preview {
+    width: 90%;
+    max-width: 1400px;
+    margin: 0 auto 80px;
+    background-color: #1c1c1c;
+    border: 1px solid #454545;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+}
+
+.class_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 25px;
+    background-color: #202020;
+    border-bottom: 1px solid #404040;
+}
+
+.class_info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.class_info h3 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.class_logo {
+    color: #0088ff;
+    font-family: monospace;
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: -3px;
+}
+
+.status_dot {
+    width: 10px;
+    height: 10px;
+    background-color: #57e389;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #57e389;
+}
+
+.class_controls {
+    display: flex;
+    gap: 10px;
+}
+
+.class_controls button {
+    background-color: #303030;
+    color: white;
+    border: 1px solid #484848;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.class_controls button:hover {
+    background-color: #454545;
+}
+
+.class_workspace {
+    display: flex;
+    min-height: 450px;
+    padding: 15px;
+    gap: 15px;
 }

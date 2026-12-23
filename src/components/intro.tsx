@@ -3,6 +3,19 @@ import { ArrowRight } from "lucide-react"
 function Intro() {
     return(
         <section className="intro">
+
+            {/* floating cursors */}
+            <div className="cursor cursor_left" aria-hidden="true">
+                <span className="cursor_arrow">➤</span>
+                <span className="cursor_name">Ihfaz</span>
+            </div>
+
+            <div className="cursor cursor_right" aria-hidden="true">
+                <span className="cursor_arrow">➤</span>
+                <span className="cursor_name">Student</span>
+            </div>
+
+
             {/* main heading*/}
             <h1>Colearn. <span>Together.</span></h1>
 
