@@ -360,3 +360,32 @@ body{
     padding: 15px;
     gap: 15px;
 }
+
+.class_tabs {
+    display: flex;
+    gap: 8px;
+    padding: 12px 20px 0;
+    background-color: #202020;
+    border-bottom: 1px solid #404040;
+}
+
+.tab {
+    background-color: #2b2b2b;
+    color: #bbbbbb;
+    border: none;
+    border-radius: 8px 8px 0 0;
+    padding: 12px 24px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.tab:hover {
+    background-color: #383838;
+}
+
+.tab.active {
+    color: white;
+    background-color: #303030;
+    border-bottom: 3px solid #0088ff;
+}
