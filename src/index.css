@@ -367,6 +367,8 @@ body{
     padding: 12px 20px 0;
     background-color: #202020;
     border-bottom: 1px solid #404040;
+    overflow-x: auto;
+    white-space: nowrap;
 }
 
 .tab {
@@ -378,6 +380,7 @@ body{
     font-size: 15px;
     cursor: pointer;
     transition: background-color 0.2s;
+    flex-shrink: 0;
 }
 
 .tab:hover {
@@ -388,4 +391,23 @@ body{
     color: white;
     background-color: #303030;
     border-bottom: 3px solid #0088ff;
+}
+
+.add_tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    color: #bbbbbb;
+    border: none;
+    border-radius: 8px;
+    padding: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    flex-shrink: 0;
+}
+
+.add_tab:hover {
+    background-color: #383838;
+    color: white;
 }
