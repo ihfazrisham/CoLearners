@@ -90,6 +90,8 @@ body{
     text-align: center;
     padding: 100px 20px;
     gap: 25px;
+    position: relative;
+    overflow: hidden;
 }
 
 .intro h1 {
@@ -101,6 +103,24 @@ body{
 
 .intro h1 span {
     color: #0088ff;
+    position: relative;
+    display: inline-block;
+}
+
+/* creates curvy line under the Together. using upper border of an invisible oval*/
+.intro h1 span::after {
+    content: "";
+    position: absolute;
+    bottom: -12px;
+    left: 5%;
+    width: 90%;
+    height: 15px;
+
+    /* only shows top of rectangle and curves the rectangle to oval shape*/
+    border-top: 5px solid #0088ff;
+    border-radius: 50%;
+
+    transform: rotate(-2deg);
 }
 
 .intro p {
@@ -128,6 +148,38 @@ body{
                 transform 0.2s ease;
 }
 
+/* before creates pseudoelement without added tsx*/
+.intro::before {
+    /* creates empty pseudoelement*/
+    content: "";
+
+    position: absolute;
+    /* stretches it across full intro box*/
+    inset: 0;
+
+    /* radial gradient creates the individual dots*/
+    background-image: radial-gradient(
+        #666666 1px,
+        transparent 1px
+    );
+
+    /* controls dot spacing */
+    background-size: 22px 22px;
+
+    /* fades the dots towards the center */
+    mask-image: linear-gradient(
+        to right,
+        black,
+        transparent 25%,
+        transparent 75%,
+        black
+    );
+
+    opacity: 0.5;
+    /* stops it blocking the clicks */
+    pointer-events: none;
+}
+
 .create_classroom {
     background-color: #0088ff;
     color: white;
@@ -148,4 +200,85 @@ body{
 .join_guest:hover {
     background-color: #383838;
     transform: translateY(-3px);
+}
+
+.cursor {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    pointer-events: none;
+}
+
+.cursor_arrow {
+    font-size: 32px;
+    transform: rotate(-135deg);
+    color: #0088ff;
+}
+
+.cursor_name {
+    padding: 6px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #151515;
+    margin-left: 25px;
+}
+
+.cursor_left {
+    left: 12%;
+    bottom: 20%;
+    animation: float 4s ease-in-out infinite;
+}
+
+.cursor_right {
+    right: 12%;
+    bottom: 25%;
+    animation: float 5s ease-in-out infinite;
+}
+
+.cursor_left .cursor_name {
+    background-color: #74f7a5;
+}
+
+.cursor_right .cursor_name {
+    background-color: #82baff;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+
+/* prevents overlapping on small screens*/
+@media (max-width: 1100px) {
+    .cursor,
+    .decoration {
+        display: none;
+    }
+}
+/* prevents overlapping on small screens*/
+@media (max-width: 700px) {
+    .intro h1 {
+        font-size: 48px;
+        letter-spacing: -2px;
+    }
+
+    .intro p {
+        font-size: 18px;
+    }
+
+    .intro_buttons {
+        flex-direction: column;
+    }
 }
