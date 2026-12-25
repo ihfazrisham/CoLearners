@@ -1,13 +1,23 @@
 import Editor from "@monaco-editor/react"
 
-function CodeIDE() {
+//prop allows for passing info from one component to another
+type CodeEditorProps = {
+    // receives code stored in selected tab
+    content: string
+    //receives function that updates stored code and doesnt have required return val
+    onChange: (value: string) => void
+}
+
+function CodeIDE({content, onChange}:CodeEditorProps) {
     return(
         <div className="code_ide">
 
             <Editor 
                 height="450px"
                 defaultLanguage="python"
-                defaultValue={'print("Hello World")'}
+                value={content}
+                //uses value if available or uses empty string
+                onChange={(value) => onChange(value ?? "")}
                 theme="vs-dark"
                 options={{
                     fontSize:16,

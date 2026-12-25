@@ -9,15 +9,16 @@ type Tab = {
     id: number
     name: string
     type: "code" | "whiteboard" | "notes"
+    content: string
 }
 
 function ClassPreview(){
     {/* creates one array of all tabs with each object representing its own page in preview*/}
     const [tabs, setTabs] = useState<Tab[]>([
         // each element is an object containing an id, name and a type determined by what it displays
-        { id: 1, name: "main.py", type: "code" },
-        { id: 2, name: "Whiteboard", type: "whiteboard" },
-        { id: 3, name: "Notes", type: "notes" }
+        { id: 1, name: "main.py", type: "code", content: 'print("Hello World")' },
+        { id: 2, name: "Whiteboard", type: "whiteboard", content: ""},
+        { id: 3, name: "Notes", type: "notes" ,content: ""}
     ])
     {/* creates a constant that stores the currently selected id / active tab, changes the selected tab id and sets the init value to 1*/}
     const [activeTab, setActiveTab] = useState(1)
@@ -36,7 +37,8 @@ function ClassPreview(){
             //uses current time as simple identifier for new created tabs in our local preview
             id: Date.now(),
             name: name,
-            type: type
+            type: type,
+            content: ""
         }
 
         {/* creates new set tabs array containing all existing tabs (...) + new one*/}
@@ -65,7 +67,7 @@ function ClassPreview(){
         if(newname.trim() !== "") {
             //using map to create updated array of tabs
             const updateTab = tabs.map(
-                // if statement overwriting pages name
+                // if statement that overwrites pages name
                 (tab) => tab.id === id
                     ? {...tab, name: newname.trim()}
                     : tab 
@@ -74,6 +76,20 @@ function ClassPreview(){
                 setTabs(updateTab)
         }
         setEditTab(null)
+    }
+
+    function updateContent(id: number, newcont: string){
+
+        setTabs(
+            (previousTabs) => previousTabs.map(
+                (tab) => tab.id === id
+                    ? {...tab, content: newcont} : tab
+    
+            )
+
+
+        )
+
     }
 
     return(
@@ -202,7 +218,19 @@ function ClassPreview(){
 
             <div className="class_workspace">
                 {/*conditions which check which heading should show e.g. active tab is 2 so only whiteboard heading shows */}
-                {currentTab?.type === "code" && <CodeIDE/>}
+                {currentTab?.type === "code" && (
+                    <CodeIDE
+                        // gives each ide tab a unique id when creating
+                        key={currentTab.id}
+                        // passes tabs stored code into editor
+                        content={currentTab.content}
+                        // calls updatecontent function everytime something is typed into tab
+                        onChange={(value) => updateContent(currentTab.id,value)}
+                    
+                    
+                    />
+                    
+                )}
                 {/* ?. prevents error if .find cant find matching tab */}
                 {currentTab?.type === "whiteboard" && <h2>Whiteboard</h2>}
 
