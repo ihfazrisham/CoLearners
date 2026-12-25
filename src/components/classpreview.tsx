@@ -1,7 +1,7 @@
 import { SquareCode, Plus, X, CodeXml, Pencil, NotebookPen } from "lucide-react"
 {/* react allows the component to remember and update information using usestate*/}
 import { useState } from "react"
-import CodeIDE from "./CodeIDE"
+import CodeIDE from "./codeide"
 
 {/* */}
 {/* defines a structure that every tab must follow (similiar to struct in css)*/}

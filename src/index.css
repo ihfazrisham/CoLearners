@@ -287,15 +287,15 @@ body{
     }
 }
 
-.class_preview {
-    width: 90%;
-    max-width: 1400px;
-    margin: 0 auto 80px;
-    background-color: #1c1c1c;
-    border: 1px solid #454545;
+.classpreview {
+    width: 85%;
+    max-width: 1150px;
+    margin: 20px auto 80px;
+    background-color: #202020;
+    border: 1px solid #414141;
     border-radius: 18px;
     overflow: hidden;
-    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
 }
 
 .class_header {
@@ -539,4 +539,91 @@ body{
     width: 100%;
     overflow: hidden;
     background-color: #1e1e1e;
+}
+
+.editor_toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: #252525;
+    border-bottom: 1px solid #404040;
+    color: #cccccc;
+    font-size: 14px;
+}
+
+.run_button,
+.stop_button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.run_button {
+    background-color: #0088ff;
+}
+
+.run_button:hover {
+    background-color: #0072d6;
+}
+
+.stop_button {
+    background-color: #d64545;
+}
+
+.stop_button:hover {
+    background-color: #b83232;
+}
+
+.output_console {
+    background-color: #191919;
+    border-top: 1px solid #404040;
+}
+
+.console_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: #252525;
+    color: #cccccc;
+    font-size: 14px;
+}
+
+.clear_console {
+    display: flex;
+    background: transparent;
+    border: none;
+    color: #aaaaaa;
+    cursor: pointer;
+}
+
+.clear_console:hover {
+    color: white;
+}
+
+.output_text,
+.output_error {
+    padding: 16px 20px;
+    height: 90px;
+    overflow: auto;
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.output_text {
+    color: #e5e5e5;
+}
+
+.output_error {
+    color: #ff6565;
 }
