@@ -1,6 +1,7 @@
 import { SquareCode, Plus, X, CodeXml, Pencil, NotebookPen } from "lucide-react"
 {/* react allows the component to remember and update information using usestate*/}
 import { useState } from "react"
+import CodeIDE from "./CodeIDE"
 
 {/* */}
 {/* defines a structure that every tab must follow (similiar to struct in css)*/}
@@ -201,7 +202,7 @@ function ClassPreview(){
 
             <div className="class_workspace">
                 {/*conditions which check which heading should show e.g. active tab is 2 so only whiteboard heading shows */}
-                {currentTab?.type === "code" && <h2>Code Editor</h2>}
+                {currentTab?.type === "code" && <CodeIDE/>}
                 {/* ?. prevents error if .find cant find matching tab */}
                 {currentTab?.type === "whiteboard" && <h2>Whiteboard</h2>}
 

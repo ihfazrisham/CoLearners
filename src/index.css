@@ -357,7 +357,7 @@ body{
 .class_workspace {
     display: flex;
     min-height: 450px;
-    padding: 15px;
+    padding: 0px;
     gap: 15px;
 }
 
@@ -533,4 +533,10 @@ body{
 
 .dropdown svg {
     color: #0088ff;
+}
+
+.code_ide {
+    width: 100%;
+    overflow: hidden;
+    background-color: #1e1e1e;
 }
