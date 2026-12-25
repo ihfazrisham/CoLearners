@@ -1,4 +1,4 @@
-import { SquareCode, Plus } from "lucide-react"
+import { SquareCode, Plus, X } from "lucide-react"
 {/* react allows the component to remember and update information using usestate*/}
 import { useState } from "react"
 
@@ -21,6 +21,9 @@ function ClassPreview(){
     {/* creates a constant that stores the currently selected id / active tab, changes the selected tab id and sets the init value to 1*/}
     const [activeTab, setActiveTab] = useState(1)
 
+    {/*keeps track of which tab is being renamed, null is no tab */}
+    const [editTab, setEditTab] = useState<number | null>(null)
+
     {/* find searches through the array and finds teh first object that satisfies the conditions*/}
     const currentTab = tabs.find((tab) => tab.id === activeTab)
 
@@ -35,6 +38,37 @@ function ClassPreview(){
         {/* creates new set tabs array containing all existing tabs (...) + new one*/}
         setTabs([...tabs, newTab])
         setActiveTab(newTab.id)
+    }
+
+    {/* accepts id as parameter of tab to close*/}
+    function closeTab(id: number) {
+        {/* filter goes through array and makes new array containing everything that meets condition*/}
+        const remainingTabs = tabs.filter((tab) => tab.id !== id)
+
+        {/* updates react state so interface only shows remaining tabs*/}
+        setTabs(remainingTabs)
+
+        {/* checks if tab your closing is the on you are viewing*/}
+        if (activeTab === id){
+            {/* ?? 0 uses zero if no remaining tabs left prevents error*/}
+            setActiveTab(remainingTabs[0]?.id ?? 0)
+        }
+    }
+
+    function renameTab(id:number, newname: string) {
+        // removes white space
+        if(newname.trim() !== "") {
+            //using map to create updated array of tabs
+            const updateTab = tabs.map(
+                // if statement overwriting pages name
+                (tab) => tab.id === id
+                    ? {...tab, name: newname.trim()}
+                    : tab 
+                
+                )
+                setTabs(updateTab)
+        }
+        setEditTab(null)
     }
 
     return(
@@ -56,20 +90,61 @@ function ClassPreview(){
             <div className="class_tabs">
                 {/* .map prodes an array of jsx elements and creates a button for each object (like a for loop)*/}
                 {tabs.map((tab) => (
-                    <button
-                        key={tab.id}
+                    //if activetab == tab.id return active else return tab
+                    <div key={tab.id} className={activeTab === tab.id ? "tab active" : "tab"}>
+
                         
-                        //if activetab == tab.id return active else return tab
-                        className={activeTab === tab.id ? "tab active" : "tab"}
-                        onClick={() => setActiveTab(tab.id)}
-                    >
-                        {tab.name}
-                    </button>
+                        {/*if current tab is equal to tab being edited */}
+                        {editTab === tab.id ? (
+
+                            <input className="rename_tab" defaultValue={tab.name} autoFocus aria-label="Rename tab"
+                                // event that highlights all text inside input 
+                                onFocus={(e) => e.currentTarget.select()}
+                                // event that saves value when clicked away then calls renametab
+                                onBlur={(e) => renameTab(tab.id, e.currentTarget.value)}
+                                // event that detects key press inside input 
+                                onKeyDown={(e) => {
+                                    // enter key triggers blur event
+                                    if (e.key === "Enter") {
+                                        e.currentTarget.blur()
+                                    }
+
+                                    //escape restores original value then triggers blur event so name doesnt change
+                                    if (e.key==="Escape") {
+                                        e.currentTarget.value = tab.name
+                                        e.currentTarget.blur()
+                                    }
+                                }}
+                            />
+
+                    // : means otherwise
+                    ) : (
+
+
+                        <button
+                            className="tab_name"
+                            onClick={() => setActiveTab(tab.id)}
+                            onDoubleClick={() => setEditTab(tab.id)}
+                        >
+                            {tab.name}
+                        </button>
+                    )}
+
+                        <button
+                            className="close_tab"
+                            onClick={() => closeTab(tab.id)}
+                            //implemented an accessible feature for anyone using a screen reader so they know what the X symbol means
+                            aria-label={"Close " + tab.name}
+                        >
+                            <X size={15} />
+                        </button>
+                    </div>
                 ))}
                 {/* Creates a new tab */}
                 <button
                     className="add_tab"
                     onClick={addTab}
+                    //implemented an accessible feature for anyone using a screen reader so they know what the + symbol means
                     aria-label="Add tab"
                 >
                     <Plus size={20} />

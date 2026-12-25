@@ -411,3 +411,45 @@ body{
     background-color: #383838;
     color: white;
 }
+
+.tab {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.tab_name {
+    background: none;
+    border: none;
+    color: inherit;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.close_tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: #999;
+    padding: 3px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.close_tab:hover {
+    background-color: #484848;
+    color: white;
+}
+
+.rename_tab {
+    background-color: #202020;
+    color: white;
+    border: 1px solid #0088ff;
+    border-radius: 4px;
+    outline: none;
+    padding: 3px 6px;
+    font-size: 15px;
+    width: 110px;
+}
